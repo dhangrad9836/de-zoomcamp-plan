@@ -214,7 +214,7 @@ WEEKS.push(
       },
       {
         title: "Run the local taxi pipeline",
-        body: "<p>Use <code>04_postgres_taxi.yaml</code> to load one month of yellow taxi data into Postgres. Then run it for <code>green</code>. Check both tables with pgAdmin or pgcli.</p><p>The flow creates a monthly table, loads the CSV, then merges the rows into the final table. Read the YAML and find those three tasks.</p>"
+        body: "<p>Execute <code>04_postgres_taxi.yaml</code> for <code>yellow</code>, year 2019, month 01. Then run it for <code>green</code>. Check both tables in Postgres with pgAdmin or pgcli.</p><p>The flow creates a monthly table, loads the CSV, then merges the rows into the final table. Read the YAML and find those three tasks.</p>"
       },
       {
         title: "Schedule the pipeline and backfill",
