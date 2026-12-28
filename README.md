@@ -40,8 +40,8 @@ There is no build step. `.nojekyll` stops GitHub from running Jekyll on the file
 index.html          Overview, roadmap, progress
 week.html           One week, rendered from ?w=1 … ?w=12
 project.html        Final project guide and rubric
-assets/data.js      All course weeks, lessons, steps and links
-assets/practice.js  Three practice problems per week, with answers
+assets/data.js      Course links and weeks 1–4; data-2.js and data-3.js add weeks 5–12
+assets/practice.js  Practice problems for weeks 1–4; practice-2.js and practice-3.js add weeks 5–12
 assets/app.js       Rendering, check marks, copy buttons, answer reveals
 assets/styles.css   Styles
 ```
