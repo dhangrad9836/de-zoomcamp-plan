@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DE Zoomcamp — 12-week study plan</title>
+  <meta name="description" content="A week-by-week plan for the DataTalksClub Data Engineering Zoomcamp: Docker, Kestra, dlt, BigQuery, dbt, Bruin, Spark, streaming, and the final project.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e63'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'%3EDE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">DE</span> Zoomcamp plan</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Plan</a>
+      <a href="project.html">Project</a>
+      <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener">Course repo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow">DataTalksClub · Data Engineering Zoomcamp</span>
+    <h1>Twelve weeks.<br>One working data pipeline.</h1>
+    <p class="lede">A week-by-week route through the whole Zoomcamp curriculum: seven modules, one dlt workshop, and the final project. Each week gives you the lessons to watch, the exact steps to run, practice problems at easy, medium and hard levels, and the homework to submit.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="week.html?w=1">Start with week 1</a>
+      <a class="btn btn-ghost" href="#roadmap">See the full plan</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>12</b><span>weeks at 8–12 hours</span></div>
+      <div class="stat"><b>7</b><span>course modules</span></div>
+      <div class="stat"><b>1</b><span>dlt workshop</span></div>
+      <div class="stat"><b>1</b><span>capstone project</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="card progress-panel" aria-labelledby="progress-heading">
+      <div>
+        <h2 id="progress-heading">Your progress</h2>
+        <p class="count" id="overall-count">0 of 0 checkpoints complete</p>
+        <div class="bar" style="margin-top:12px"><span id="overall-bar"></span></div>
+        <p style="margin-top:10px;font-size:0.82rem;color:var(--muted)">Saved in this browser only. No account, no tracking.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="pct" id="overall-pct">0%</div>
+        <button class="reset" id="reset-progress" type="button">Clear progress</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The route</h2>
+        <p>Follow the weeks in order. Each one builds on the last.</p>
+      </div>
+      <div id="roadmap-weeks"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How to use this plan</h2>
+      </div>
+      <div class="cols">
+        <div class="mini">
+          <span class="num">01</span>
+          <h3>Watch, then do</h3>
+          <p>Each week lists the videos in the order the course uses. Watch a short part, then run the step. Do not watch all the videos first.</p>
+        </div>
+        <div class="mini">
+          <span class="num">02</span>
+          <h3>Tick every step</h3>
+          <p>The check marks show what is left. Finish the week when every step and every "done when" line is ticked.</p>
+        </div>
+        <div class="mini">
+          <span class="num">03</span>
+          <h3>Keep one repository</h3>
+          <p>Put homework code in one Git repo from week 1. Homework submissions ask for the link. The project gets its own new repo.</p>
+        </div>
+        <div class="mini">
+          <span class="num">04</span>
+          <h3>Stay cheap</h3>
+          <p>Everything has a free path. Destroy cloud resources at the end of each week with <code>terraform destroy</code> and set a budget alert.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Before week 1</h2>
+      </div>
+      <div class="cols">
+        <div class="mini">
+          <h3>You need</h3>
+          <p>Docker Desktop, Python 3.11 or newer, Git, and 8–12 hours a week. Basic SQL and some Python help, but the course starts from the basics.</p>
+        </div>
+        <div class="mini">
+          <h3>You will make</h3>
+          <p>A Google Cloud account with billing enabled. BigQuery and Cloud Storage have a free tier, but you must turn off what you do not use.</p>
+        </div>
+        <div class="mini">
+          <h3>You should know</h3>
+          <p>This is a study plan, not the official course. All lessons, homework and datasets belong to DataTalksClub. Links point to the pinned commit.</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:18px">
+        <span aria-hidden="true">↳</span>
+        <div><strong>The 10-week cohort, spread to 12.</strong> The live cohort runs seven module weeks plus three project weeks. This plan adds the dlt workshop and gives the project two full weeks, so you can finish the homework without rushing. Compress two weeks into one if you have more time.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Study plan for the <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener">Data Engineering Zoomcamp</a> by DataTalksClub. Course content stays with its authors.</span>
+    <span><a href="https://datatalks.club/slack.html" target="_blank" rel="noopener">Join the Slack</a> · <a href="project.html">Project guide</a></span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

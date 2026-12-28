@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final project guide — DE Zoomcamp plan</title>
+  <meta name="description" content="Step-by-step guide to the Data Engineering Zoomcamp final project: dataset, Terraform, ingestion, warehouse, dbt, dashboard, README and peer review.">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e63'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'%3EDE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">DE</span> Zoomcamp plan</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Plan</a>
+      <a href="project.html" aria-current="page">Project</a>
+      <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener">Course repo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap project-hero">
+    <span class="eyebrow">Weeks 11–12 · Final project</span>
+    <h1>A pipeline you can show.</h1>
+    <p class="lede">The project is the only graded part of the course that proves you can build the whole thing. It has eight criteria, each worth four points. This guide follows the same order as the rubric, so a finished checklist is a high score.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/a66ad5da2598d7ac147b37eec29632c93f4b1d9d/projects/README.md" target="_blank" rel="noopener">Read the official brief</a>
+      <a class="btn btn-ghost" href="week.html?w=11">Week 11 steps</a>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The rubric in plain words</h2>
+        <p>28 points from the build, plus 9 from peer reviews.</p>
+      </div>
+      <table class="rubric">
+        <thead>
+          <tr><th>Criterion</th><th>What full points needs</th><th>Points</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Problem</td><td>Clear statement of the problem the project solves</td><td>4</td></tr>
+          <tr><td>Cloud</td><td>The pipeline runs in the cloud, and Terraform (or similar) creates it</td><td>4</td></tr>
+          <tr><td>Ingestion</td><td>Batch: an orchestrated end-to-end DAG that uploads to a data lake. Stream: producers and consumers with a streaming framework</td><td>4</td></tr>
+          <tr><td>Warehouse</td><td>Tables are partitioned and clustered, with a reason</td><td>4</td></tr>
+          <tr><td>Transformations</td><td>dbt, Spark, or a similar tool defines the transforms</td><td>4</td></tr>
+          <tr><td>Dashboard</td><td>Two tiles, with titles and readable axes</td><td>4</td></tr>
+          <tr><td>Reproducibility</td><td>Instructions are complete and the code runs from a clean clone</td><td>4</td></tr>
+          <tr><td>Peer review</td><td>You review 3 projects (3 points each)</td><td>9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Build order</h2>
+        <p>Do these in order. Each milestone is small enough for one work session.</p>
+      </div>
+
+      <div class="stack">
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 1</span><h3>Pick the data and write the problem</h3></div>
+          <ol>
+            <li>Pick a dataset that is <strong>not</strong> NYC taxi data. It needs a date column and a category column.</li>
+            <li>Write two or three sentences: what the data is, who the dashboard is for, and which two questions it answers.</li>
+            <li>Decide batch or stream. Batch is the faster path to a finished project.</li>
+            <li>Draw the architecture in Mermaid or on paper: source → lake → warehouse → transforms → dashboard.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 2</span><h3>Make the repository and the cloud resources</h3></div>
+          <ol>
+            <li>Create a new public repo with a descriptive name, for example <code>quake-analytics-dashboard</code>.</li>
+            <li>Add a README with the problem and architecture, a <code>.gitignore</code>, and a <code>.env.example</code>.</li>
+            <li>Write Terraform for the GCS bucket and the BigQuery dataset. Use variables for the project ID.</li>
+            <li>Run <code>terraform apply</code>, then <code>terraform destroy</code> to prove the whole stack is code.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 3</span><h3>Ingest to the lake</h3></div>
+          <ol>
+            <li>Write the extract step. Handle a failed request: retry, then stop with a clear message.</li>
+            <li>Upload the raw files to GCS, one file per period, with the date in the name.</li>
+            <li>Run it from a workflow: Kestra, Bruin, dlt, Airflow, or a scheduled container.</li>
+            <li>Add the schedule and one backfill run. Show both in a screenshot.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 4</span><h3>Load and model in the warehouse</h3></div>
+          <ol>
+            <li>Create the raw table in BigQuery, partitioned on the date column.</li>
+            <li>Cluster on the column your dashboard filters by most.</li>
+            <li>Add dbt: one staging model per source table, then one fact table and the dimensions.</li>
+            <li>Add <code>unique</code> and <code>not_null</code> tests on keys. Run <code>dbt build</code>.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 5</span><h3>Dashboard with two tiles</h3></div>
+          <ol>
+            <li>Use Looker Studio, Streamlit, or another BI tool that your reviewer can open.</li>
+            <li>Tile one: distribution of a category, for example trips per zone or products per category.</li>
+            <li>Tile two: a trend over time, with a clear date axis.</li>
+            <li>Add a title to each tile and a short caption that says what it shows.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 6</span><h3>Finish the README and test from a clean clone</h3></div>
+          <ol>
+            <li>Write the setup steps as numbered commands, from an empty machine to a running dashboard.</li>
+            <li>Add the architecture diagram, the stack list, and a dashboard screenshot.</li>
+            <li>Clone into a new folder and follow your own steps. Fix each error you find.</li>
+            <li>Run <code>docker compose up</code> at least once. A broken Compose file is the most common review failure.</li>
+          </ol>
+        </div>
+
+        <div class="milestone">
+          <div class="mhead"><span class="mno">Milestone 7</span><h3>Submit and review three peers</h3></div>
+          <ol>
+            <li>Submit before the deadline in the project brief.</li>
+            <li>Review three peer projects. Be specific: name one strength and one fix.</li>
+            <li>Read the reviews of your own project and note what you would change next.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Final checklist</h2>
+        <p>Tick each line before you submit.</p>
+      </div>
+      <ul class="done-list" id="project-checklists">
+        <li><label class="check"><input type="checkbox" data-key="p1"><span class="sr">The dataset is not NYC taxi data, and it has a date column and a category column</span></label><span class="dtext">The dataset is not NYC taxi data, and it has a date column and a category column</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p2"><span class="sr">The README states the problem and shows the architecture</span></label><span class="dtext">The README states the problem and shows the architecture</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p3"><span class="sr">Terraform creates the bucket and the dataset, and the files are in the repo</span></label><span class="dtext">Terraform creates the bucket and the dataset, and the files are in the repo</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p4"><span class="sr">One workflow runs the ingestion end to end, and a scheduled run is shown</span></label><span class="dtext">One workflow runs the ingestion end to end, and a scheduled run is shown</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p5"><span class="sr">The warehouse table is partitioned and clustered, and the README says why</span></label><span class="dtext">The warehouse table is partitioned and clustered, and the README says why</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p6"><span class="sr">dbt models build without errors, and the tests pass</span></label><span class="dtext">dbt models build without errors, and the tests pass</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p7"><span class="sr">The dashboard has two labelled tiles and a public link</span></label><span class="dtext">The dashboard has two labelled tiles and a public link</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p8"><span class="sr">No secrets, project IDs, or local paths are hardcoded</span></label><span class="dtext">No secrets, project IDs, or local paths are hardcoded</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p9"><span class="sr">A clean clone follows the README with no errors</span></label><span class="dtext">A clean clone follows the README with no errors</span></li>
+        <li><label class="check"><input type="checkbox" data-key="p10"><span class="sr">The project is submitted and three peer projects are reviewed</span></label><span class="dtext">The project is submitted and three peer projects are reviewed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Common review failures</h2>
+      </div>
+      <div class="cols">
+        <div class="mini">
+          <h3>Missing files</h3>
+          <p>A config folder or <code>requirements.txt</code> that is not in Git. If the reviewer cannot find it, it does not exist.</p>
+        </div>
+        <div class="mini">
+          <h3>Hardcoded values</h3>
+          <p>Local paths and personal project IDs. Use environment variables and put the names in <code>.env.example</code>.</p>
+        </div>
+        <div class="mini">
+          <h3>README drift</h3>
+          <p>Instructions that point to old folders or wrong ports. Test them in a clean clone, not in your working folder.</p>
+        </div>
+        <div class="mini">
+          <h3>No dbt deps</h3>
+          <p>If a model uses <code>dbt_utils</code>, run <code>dbt deps</code> somewhere in the pipeline and say so in the README.</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:18px">
+        <span aria-hidden="true">↳</span>
+        <div><strong>Plagiarism ends the project.</strong> Do not reuse another person's project, your own project from another course, or a previous Zoomcamp project. Write your own pipeline and your own README.</div>
+      </div>
+
+      <div class="week-nav">
+        <a href="week.html?w=11"><span class="dir">Previous</span><span class="t">Week 11: design and build</span></a>
+        <a class="next" href="index.html"><span class="dir">Back to</span><span class="t">The full plan</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Study plan for the <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener">Data Engineering Zoomcamp</a> by DataTalksClub. Course content stays with its authors.</span>
+    <span><a href="index.html">All weeks</a> · <a href="https://datatalks.club/slack.html" target="_blank" rel="noopener">Slack</a></span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
